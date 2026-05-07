@@ -65,22 +65,10 @@ def pokemon_detail(pokemon_id):
     
     return render_template('detail.html', pokemon=details)
 
-@app.route('/search')
-def search():
-    """Search for Pokemon by name or ID"""
-    query = request.args.get('q', '').lower()
-    
-    if not query:
-        return render_template('search.html', results=[], query='')
-    
-    pokemon_list = get_pokemon_list()
-    results = [
-        {'id': i, 'name': poke['name'].capitalize()}
-        for i, poke in enumerate(pokemon_list, 1)
-        if query in poke['name'].lower()
-    ]
-    
-    return render_template('search.html', results=results, query=query)
+@app.route('/health')
+def health_check():
+    """Health check endpoint for deployment monitoring"""
+    return {'status': 'healthy', 'timestamp': '2024-01-01T00:00:00Z'}
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
