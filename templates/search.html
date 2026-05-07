@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Search - Pokedex{% endblock %}
+
+{% block content %}
+<div class="search-container">
+    <h1>Search Pokemon</h1>
+    
+    <form method="GET" action="/search" class="search-form-large">
+        <input type="text" name="q" value="{{ query }}" placeholder="Enter Pokemon name or ID..." class="search-input-large">
+        <button type="submit" class="search-btn-large">Search</button>
+    </form>
+
+    {% if query %}
+    <div class="search-results">
+        {% if results %}
+        <p class="results-count">Found {{ results|length }} Pokemon</p>
+        <div class="grid-container">
+            {% for result in results %}
+            <div class="pokemon-card">
+                <a href="/pokemon/{{ result.id }}" class="card-link">
+                    <div class="card-number">#{{ result.id }}</div>
+                    <div class="card-content">
+                        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{{ result.id }}.png" 
+                             alt="{{ result.name }}" class="pokemon-image">
+                        <h3>{{ result.name }}</h3>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-results">No Pokemon found matching "{{ query }}"</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Pokedex{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <h1>⚠️ Error</h1>
+    <p class="error-message">{{ message }}</p>
+    <a href="/" class="back-link">← Back to Pokedex</a>
+</div>
+{% endblock %}

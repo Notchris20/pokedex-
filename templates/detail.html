@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pokemon.name }} - Pokedex{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <a href="/" class="back-link">← Back to Pokedex</a>
+    
+    <div class="detail-content">
+        <div class="detail-image">
+            <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}" class="large-pokemon-image">
+            <h1>#{{ pokemon.id }} - {{ pokemon.name }}</h1>
+        </div>
+        
+        <div class="detail-info">
+            <div class="info-section">
+                <h2>Basic Info</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Height:</span>
+                        <span class="value">{{ pokemon.height }} m</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Weight:</span>
+                        <span class="value">{{ pokemon.weight }} kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Types</h2>
+                <div class="type-list">
+                    {% for type in pokemon.types %}
+                    <span class="type-badge type-{{ type.lower() }}">{{ type }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Abilities</h2>
+                <div class="ability-list">
+                    {% for ability in pokemon.abilities %}
+                    <span class="ability-badge">{{ ability }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Base Stats</h2>
+                <div class="stats-container">
+                    {% for stat_name, stat_value in pokemon.stats.items() %}
+                    <div class="stat-row">
+                        <span class="stat-name">{{ stat_name.capitalize() }}</span>
+                        <div class="stat-bar">
+                            <div class="stat-fill" style="width: {{ (stat_value / 255) * 100 }}%"></div>
+                        </div>
+                        <span class="stat-value">{{ stat_value }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
